@@ -29,8 +29,8 @@ def load_model():
     if _model is not None:
         return _model
         
-    model = models.mobilenet_v2(weights=None)
-    model.classifier[1] = nn.Linear(model.last_channel, 2)
+    model = models.mobilenet_v3_small(weights=None)
+    model.classifier[3] = nn.Linear(model.classifier[3].in_features, 2)
     
     model_path = os.path.join(os.path.dirname(__file__), "best_model.pth")
     if not os.path.exists(model_path):
